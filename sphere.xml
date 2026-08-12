@@ -1,0 +1,44 @@
+<mujoco model="ball">
+  <compiler angle="radian"/>
+
+  <option timestep="0.01" gravity="0 0 -9.81"/>
+
+  <asset>
+    <!-- 天空盒：启动时由 Python 生成带云纹理替换 -->
+    <texture name="sky" type="skybox" builtin="gradient"
+             rgb1="0.2 0.4 0.8" rgb2="0.55 0.75 0.98"
+             width="256" height="256"/>
+
+    <!-- 地面棋盘格纹理，便于观察球的运动 -->
+    <texture name="ground_tex" type="2d" builtin="checker"
+             width="256" height="256"
+             rgb1="0.28 0.30 0.28" rgb2="0.50 0.52 0.50"/>
+    <material name="ground_mat" texture="ground_tex"
+              texrepeat="200 200" reflectance="0.05"/>
+  </asset>
+
+  <visual>
+    <!-- 头灯：环境光基础，模拟天空散射 -->
+    <headlight ambient="0.3 0.3 0.4" diffuse="0.5 0.5 0.55" specular="0.1 0.1 0.1"/>
+  </visual>
+
+  <worldbody>
+    <geom name="ground" type="plane" size="500 500 0.1"
+          material="ground_mat"
+          friction="1.5 1.0 1.5"/>
+
+    <body pos="0 0 1" name="ball">
+      <joint type="free" damping="4.0"/>
+      <geom type="sphere" size="0.5"
+            rgba="0.8 0.2 0.2 1"
+            mass="10"
+            friction="1.5 1.0 1.0"/>
+    </body>
+
+    <!-- 太阳方向光：暖色，模拟晴天日光 -->
+    <light pos="15 10 20" dir="-0.6 -0.4 -1" diffuse="1.0 0.95 0.8" specular="0.4 0.4 0.4" castshadow="true"/>
+
+    <!-- 天空散射光：从上方补充蓝色环境光 -->
+    <light pos="0 0 15" dir="0 0 -1" diffuse="0.4 0.45 0.65" castshadow="false"/>
+  </worldbody>
+</mujoco>
